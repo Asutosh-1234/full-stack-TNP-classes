@@ -12,26 +12,13 @@ submitBtn.addEventListener("click", function (event) {
 	const nameInput = document.getElementById("nameInput").value
 	const passwordInput = document.getElementById("passwordInput").value
 
-	if (nameInput != "Admin" && passwordInput != "1234") {
-		console.log("login denied");
+	const inputsResult = document.getElementById("input")
+
+	if (nameInput == "Admin" && passwordInput == "1234") {
+		inputsResult.textContent = "login accepted"
 	}
 	else {
-		console.log("login accepted");
+		inputsResult.textContent = "login denied"
 	}
 
-	if (nameInput.length > 10) {
-		console.log("name too long");
-	}
-	else if (nameInput.length < 5) {
-		console.log("name too short");
-	}
-	else {
-		console.log("name is valid");
-	}
-
-	const userName = document.getElementById("userName")
-	const userPassword = document.getElementById("userPassword")
-
-	userName.textContent = nameInput
-	userPassword.textContent = passwordInput
 })
