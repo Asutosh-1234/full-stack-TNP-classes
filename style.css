@@ -52,7 +52,7 @@ form input {
     cursor: pointer;
 }
 
-#submitBtn+:hover {
+#submitBtn:hover {
     background: #0056b3;
 }
 
