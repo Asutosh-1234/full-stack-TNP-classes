@@ -6,9 +6,6 @@ function print(text) {
 }
 
 
-
-
-
 function clearOutput() {
   outputEl.textContent = '';
 }
