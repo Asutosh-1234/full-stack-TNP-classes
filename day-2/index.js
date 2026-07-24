@@ -1,40 +1,26 @@
-
 const outputEl = document.getElementById('output');
 
 function print(text) {
   outputEl.textContent += text + '\n';
 }
 
-
 function clearOutput() {
   outputEl.textContent = '';
 }
 
 
-
-
-
 function getParsedInput() {
   const inputVal = document.getElementById('userInput').value.trim();
-  
+
   if (!isNaN(inputVal) && inputVal !== '') {
     const limit = parseInt(inputVal);
     const arr = Array.from({ length: limit }, (_, i) => i);
     return { limit, arr, isNumeric: true };
   }
-  
+
   const arr = inputVal.split(',').map(item => item.trim()).filter(item => item !== '');
   return { limit: arr.length, arr, isNumeric: false };
 }
-
-
-
-
-
-
-
-
-
 
 function runFor() {
   clearOutput();
@@ -44,15 +30,6 @@ function runFor() {
     print(data.isNumeric ? `i = ${i}` : `Index ${i}: ${data.arr[i]}`);
   }
 }
-
-
-
-
-
-
-
-
-
 
 function runWhile() {
   clearOutput();
@@ -64,13 +41,6 @@ function runWhile() {
     i++;
   }
 }
-
-
-
-
-
-
-
 
 function runDoWhile() {
   clearOutput();
@@ -86,14 +56,6 @@ function runDoWhile() {
   } while (i < data.limit);
 }
 
-
-
-
-
-
-
-
-
 function runForIn() {
   clearOutput();
   const data = getParsedInput();
@@ -103,13 +65,6 @@ function runForIn() {
   }
 }
 
-
-
-
-
-
-
-
 function runForOf() {
   clearOutput();
   const data = getParsedInput();
@@ -118,15 +73,6 @@ function runForOf() {
     print(`Value: ${value}`);
   }
 }
-
-
-
-
-
-
-
-
-
 function runForEach() {
   clearOutput();
   const data = getParsedInput();
@@ -135,3 +81,25 @@ function runForEach() {
     print(`item: ${item} at index ${index}`);
   });
 }
+
+
+function sum1(a, b) {
+  return a + b;
+}
+
+const sum2 = (a,b)=>{
+  return a + b;
+}
+
+const sum3 = (a,b)=> a+b;
+
+
+const sum = (a,b)=> a+b;
+const sub = (a,b)=> a-b;
+const div = (a,b)=> a/b;
+const mul = (a,b)=> a*b;
+
+console.log(sum(1,2))
+console.log(sub(1,2))
+console.log(div(1,2))
+console.log(mul(1,2))
