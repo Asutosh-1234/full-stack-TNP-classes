@@ -14,6 +14,15 @@ function giveVote(vote, cb) {
   }
 }
 
+function giveResult(result,cb){
+  if(result){
+    cb(null,"You can vote");
+  }
+  else{
+    cb(new Error("You are not eligible to vote"));
+  }
+}
+
 // Demonstrating Callback Hell by nesting the callbacks:
 validateAge(20, (err, hasPassedAgeCheck) => {
   if (err) {
@@ -24,6 +33,14 @@ validateAge(20, (err, hasPassedAgeCheck) => {
         console.error("Voting Error:", err.message);
       } else {
         console.log("Success:", successMessage);
+        giveResult(successMessage,(err,result)=>{
+          if(err){
+            console.error("Result Error:", err.message);
+          }
+          else{
+            console.log("Result:", result);
+          }
+        })
       }
     });
   }
